@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Tech & Blockchain Events 2026–2027</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+  :root {
+    --bg: #070d1c;
+    --surface: #0d1730;
+    --surface2: #121f3d;
+    --border: #1c2e58;
+    --accent: #00d4ff;
+    --accent2: #7b61ff;
+    --accent3: #00ffb3;
+    --warn: #ff8c42;
+    --danger: #ff4d6d;
+    --gold: #ffd166;
+    --text: #e4eaf8;
+    --muted: #5e7299;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;}
+
+  /* HEADER */
+  header{padding:44px 32px 28px;max-width:1440px;margin:0 auto;border-bottom:1px solid var(--border);}
+  .eyebrow{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--accent);margin-bottom:10px;}
+  h1{font-size:clamp(26px,4.5vw,50px);font-weight:700;line-height:1.1;background:linear-gradient(130deg,#e4eaf8 20%,var(--accent) 60%,var(--accent2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px;}
+  .subtitle{color:var(--muted);font-size:14px;max-width:700px;line-height:1.6;}
+  .stats{display:flex;gap:28px;margin-top:20px;flex-wrap:wrap;}
+  .stat{display:flex;flex-direction:column;}
+  .stat-n{font-family:'Space Mono',monospace;font-size:20px;font-weight:700;color:var(--accent);}
+  .stat-l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+
+  /* STICKY FILTER BAR */
+  .bar{max-width:1440px;margin:0 auto;padding:14px 32px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(7,13,28,.97);backdrop-filter:blur(14px);z-index:200;}
+  .bar-label{font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:2px;white-space:nowrap;}
+  .chip{padding:5px 12px;border-radius:20px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:11px;font-family:'Space Grotesk',sans-serif;cursor:pointer;transition:all .18s;white-space:nowrap;}
+  .chip:hover{border-color:var(--accent);color:var(--text);}
+  .chip.active-r{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600;}
+  .chip.active-t{background:var(--accent2);color:#fff;border-color:var(--accent2);font-weight:600;}
+  .chip.active-y{background:var(--gold);color:var(--bg);border-color:var(--gold);font-weight:600;}
+  .sep{width:1px;height:22px;background:var(--border);margin:0 4px;}
+  .search{margin-left:auto;padding:5px 14px;border-radius:20px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:11px;font-family:'Space Grotesk',sans-serif;width:190px;outline:none;transition:border-color .2s;}
+  .search:focus{border-color:var(--accent);}
+  .search::placeholder{color:var(--muted);}
+
+  /* CONTENT */
+  .content{max-width:1440px;margin:0 auto;padding:24px 32px 80px;}
+  .region-section{margin-bottom:44px;}
+  .region-hdr{display:flex;align-items:center;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--border);margin-bottom:18px;}
+  .r-flag{font-size:20px;}
+  .r-name{font-family:'Space Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:2px;color:var(--muted);}
+  .r-count{margin-left:auto;font-family:'Space Mono',monospace;font-size:10px;color:var(--accent);border:1px solid var(--accent);padding:2px 8px;border-radius:10px;}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;}
+
+  /* CARD */
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px;transition:all .2s;position:relative;overflow:hidden;}
+  .card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--c,var(--accent));opacity:.75;}
+  .card:hover{border-color:var(--c,var(--accent));background:var(--surface2);transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,212,255,.07);}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;}
+  .card-name{font-size:15px;font-weight:600;line-height:1.3;}
+  .badges{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;flex-shrink:0;}
+  .badge{font-size:9px;font-family:'Space Mono',monospace;text-transform:uppercase;letter-spacing:.8px;padding:3px 7px;border-radius:4px;white-space:nowrap;}
+  .b-blockchain{background:rgba(0,212,255,.1);color:var(--accent);border:1px solid rgba(0,212,255,.2);}
+  .b-fintech{background:rgba(123,97,255,.1);color:var(--accent2);border:1px solid rgba(123,97,255,.2);}
+  .b-proptech{background:rgba(0,255,179,.1);color:var(--accent3);border:1px solid rgba(0,255,179,.2);}
+  .b-ai{background:rgba(255,209,102,.1);color:var(--gold);border:1px solid rgba(255,209,102,.2);}
+  .b-cloud{background:rgba(255,140,66,.1);color:var(--warn);border:1px solid rgba(255,140,66,.2);}
+  .b-dev{background:rgba(255,77,109,.1);color:var(--danger);border:1px solid rgba(255,77,109,.2);}
+  .b-security{background:rgba(160,50,255,.1);color:#c084fc;border:1px solid rgba(160,50,255,.2);}
+  .b-mobile{background:rgba(20,200,120,.1);color:#34d399;border:1px solid rgba(20,200,120,.2);}
+  .b-enterprise{background:rgba(100,160,255,.1);color:#93c5fd;border:1px solid rgba(100,160,255,.2);}
+  .y27{background:rgba(255,209,102,.08);color:var(--gold);border:1px solid rgba(255,209,102,.25);font-size:9px;font-family:'Space Mono',monospace;padding:2px 7px;border-radius:4px;}
+
+  .meta{display:flex;flex-direction:column;gap:3px;}
+  .meta-row{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted);}
+  .meta-date{color:var(--accent);font-family:'Space Mono',monospace;font-size:10px;}
+  .desc{font-size:12px;color:var(--muted);line-height:1.55;flex:1;}
+  .why{background:rgba(0,0,0,.22);border-left:2px solid var(--c,var(--accent));padding:9px 11px;border-radius:0 6px 6px 0;}
+  .why-lbl{font-size:9px;font-family:'Space Mono',monospace;text-transform:uppercase;letter-spacing:2px;color:var(--c,var(--accent));margin-bottom:3px;}
+  .why-txt{font-size:11px;color:var(--text);line-height:1.5;}
+  .foot{display:flex;align-items:center;justify-content:space-between;padding-top:8px;border-top:1px solid var(--border);}
+  .att{font-size:10px;font-family:'Space Mono',monospace;color:var(--muted);}
+  .lnk{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-family:'Space Mono',monospace;color:var(--accent);text-decoration:none;border:1px solid rgba(0,212,255,.25);padding:4px 10px;border-radius:4px;transition:all .2s;text-transform:uppercase;letter-spacing:.8px;}
+  .lnk:hover{background:var(--accent);color:var(--bg);border-color:var(--accent);}
+
+  .no-results{text-align:center;padding:60px 32px;color:var(--muted);font-family:'Space Mono',monospace;font-size:12px;}
+  ::-webkit-scrollbar{width:5px;height:5px;}
+  ::-webkit-scrollbar-track{background:var(--bg);}
+  ::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">// Global Event Intelligence 2026–2027</div>
+  <h1>Tech, Blockchain, Fintech &amp;<br>PropTech Events 2026–2027</h1>
+  <p class="subtitle">The complete global events directory covering blockchain, fintech, AI, cloud, developer, mobile, cybersecurity, and proptech conferences — with links, what each event is about, and why it matters.</p>
+  <div class="stats">
+    <div class="stat"><span class="stat-n" id="cnt">60</span><span class="stat-l">Events</span></div>
+    <div class="stat"><span class="stat-n">8</span><span class="stat-l">Regions</span></div>
+    <div class="stat"><span class="stat-n">25+</span><span class="stat-l">Countries</span></div>
+    <div class="stat"><span class="stat-n">2026+2027</span><span class="stat-l">Coverage</span></div>
+  </div>
+</header>
+
+<div class="bar">
+  <span class="bar-label">Region</span>
+  <button class="chip active-r" onclick="fr('all',this)">All</button>
+  <button class="chip" onclick="fr('North America',this)">🌎 N.America</button>
+  <button class="chip" onclick="fr('Europe',this)">🌍 Europe</button>
+  <button class="chip" onclick="fr('Middle East',this)">🕌 Middle East</button>
+  <button class="chip" onclick="fr('Asia',this)">🌏 Asia</button>
+  <button class="chip" onclick="fr('Australia & NZ',this)">🦘 ANZ</button>
+  <div class="sep"></div>
+  <span class="bar-label">Category</span>
+  <button class="chip active-t" onclick="ft('all',this)">All</button>
+  <button class="chip" onclick="ft('Blockchain',this)">⛓ Blockchain</button>
+  <button class="chip" onclick="ft('Fintech',this)">💳 Fintech</button>
+  <button class="chip" onclick="ft('PropTech',this)">🏢 PropTech</button>
+  <button class="chip" onclick="ft('AI',this)">🤖 AI</button>
+  <button class="chip" onclick="ft('Cloud',this)">☁️ Cloud</button>
+  <button class="chip" onclick="ft('Developer',this)">👩‍💻 Dev</button>
+  <button class="chip" onclick="ft('Mobile',this)">📱 Mobile</button>
+  <button class="chip" onclick="ft('Security',this)">🔐 Security</button>
+  <button class="chip" onclick="ft('Enterprise',this)">🏛 Enterprise</button>
+  <div class="sep"></div>
+  <span class="bar-label">Year</span>
+  <button class="chip active-y" onclick="fy('all',this)">Both</button>
+  <button class="chip" onclick="fy('2026',this)">2026</button>
+  <button class="chip" onclick="fy('2027',this)">2027</button>
+  <input class="search" type="text" placeholder="🔍  Search…" oninput="fs(this.value)"/>
+</div>
+
+<div class="content" id="main"></div>
+
+<script>
+const E=[
+// ── NORTH AMERICA 2026 ────────────────────────────────────────────────────
+{region:"North America",year:"2026",name:"CES 2026",types:["Mobile","Enterprise"],dates:"Jan 6–9, 2026",loc:"Las Vegas Convention Center, USA",att:"140,000+",what:"The world's most influential consumer tech showcase. Every major brand unveils flagship smartphones, AI devices, automotive tech, smart home, wearables, and IoT. 4,500+ exhibitors.",why:"Sets the product roadmap for the entire tech industry for the year. The automotive AI, smart city, and connected device trends shown here directly feed into blockchain IoT and digital twin applications.",link:"https://www.ces.tech",c:"#00d4ff",badges:["b-mobile","b-enterprise"]},
+{region:"North America",year:"2026",name:"ETHDenver 2026",types:["Blockchain","Developer"],dates:"Feb 17–21, 2026",loc:"Denver, Colorado, USA",att:"15,000+",what:"World's largest Ethereum hackathon and developer conference. 5 days of open-source building, workshops, and ecosystem events focused on Ethereum and EVM-compatible chains.",why:"Ground zero for Web3 developers. Where the next generation of dApps and Hyperledger-compatible tools are born. Key for developer hiring and protocol-level networking.",link:"https://www.ethdenver.com",c:"#7b61ff",badges:["b-blockchain","b-dev"]},
+{region:"North America",year:"2026",name:"NVIDIA GTC 2026",types:["AI","Developer"],dates:"Mar 16–19, 2026",loc:"San Jose Convention Center, USA",att:"20,000+",what:"The premier AI and GPU computing conference — 'Woodstock of AI.' Hundreds of sessions on generative AI, robotics, physical AI, and industrial digitalization. Jensen Huang keynote sets the AI industry direction. Free virtual pass available.",why:"The single most important event for AI infrastructure. GTC 2026 introduced the agentic AI era, with AWS deploying 1M+ NVIDIA GPUs. Critical for understanding AI+blockchain convergence and the compute stack behind LLM-powered fintech tools.",link:"https://www.nvidia.com/gtc",c:"#76b900",badges:["b-ai","b-dev"]},
+{region:"North America",year:"2026",name:"Harvard Blockchain & Fintech Conference",types:["Fintech","Blockchain"],dates:"Mar 31, 2026",loc:"Harvard Law School, Cambridge, USA",att:"500+",what:"5th annual academic event at Harvard Law. Researchers, policymakers, and entrepreneurs explore blockchain, AI in finance, digital regulation, and DeFi governance.",why:"High-signal US regulatory and policy intelligence. Where SEC/CFTC digital asset frameworks are debated before becoming law. Essential for compliance-forward blockchain builders.",link:"https://www.bu.edu/law/engagements/2026-fifth-annual-blockchain-fintech-conference-at-harvard/",c:"#c0392b",badges:["b-fintech","b-blockchain"]},
+{region:"North America",year:"2026",name:"Google Cloud Next 2026",types:["Cloud","AI"],dates:"Apr 22–24, 2026",loc:"Las Vegas, Nevada, USA",att:"30,000+",what:"Google Cloud's flagship developer and enterprise conference. Covers Vertex AI, Gemini integrations, BigQuery, developer tools, GKE, and cloud infrastructure. Technical deep-dives from Google Cloud CEO Thomas Kurian.",why:"The Google Cloud roadmap event. Directly relevant to cloud-native development — GCP's AI infrastructure and data tooling underpin modern blockchain indexing, analytics, and AI-assisted automation pipelines.",link:"https://cloud.withgoogle.com/next",c:"#4285f4",badges:["b-cloud","b-ai"]},
+{region:"North America",year:"2026",name:"Bitcoin 2026",types:["Blockchain"],dates:"Apr 27–29, 2026",loc:"Las Vegas, Nevada, USA",att:"30,000+",what:"World's largest Bitcoin-only conference. Covers Bitcoin ETFs, institutional adoption, Lightning Network, mining economics, and sovereign Bitcoin policy. Past speakers: Edward Snowden, Larry Fink.",why:"The pulse of institutional Bitcoin investment. US regulatory direction for crypto — ETF flows, reserve policy — is shaped in conversations at this event. Essential for understanding the macro digital asset environment.",link:"https://b.tc/conference",c:"#f7931a",badges:["b-blockchain"]},
+{region:"North America",year:"2026",name:"Consensus Miami 2026",types:["Blockchain","Fintech"],dates:"May 5–7, 2026",loc:"Miami Beach Convention Center, USA",att:"20,000+",what:"CoinDesk's flagship annual event — the largest crypto conference in the Americas. 7 stages, 200+ sessions on DeFi, stablecoins, AI+Web3, institutional adoption, and policy. Features PitchFest startup competition.",why:"The #1 crypto dealmaking floor in North America. 72% director-level+ attendees, $4T+ AUM represented. Major fund allocation decisions and protocol announcements happen here.",link:"https://consensus2026.coindesk.com",c:"#00d4ff",badges:["b-blockchain","b-fintech"]},
+{region:"North America",year:"2026",name:"Microsoft Build 2026",types:["Developer","AI"],dates:"Jun 2–3, 2026",loc:"Fort Mason, San Francisco, USA",att:"5,000+",what:"Microsoft's flagship developer conference, first time in San Francisco since 2016. Covers AI tools, Azure AI Studio, Copilot integrations, GitHub Copilot Agent, cloud architecture, and enterprise developer platform updates.",why:"Where Microsoft's developer AI strategy is revealed. Azure OpenAI Service, Copilot Studio, and Microsoft Graph integrations directly impact how enterprise applications (like MMJS tools) are built and automated.",link:"https://build.microsoft.com",c:"#00a4ef",badges:["b-dev","b-ai"]},
+{region:"North America",year:"2026",name:"Databricks Data + AI Summit 2026",types:["AI","Cloud"],dates:"Jun 15–18, 2026",loc:"Moscone Center, San Francisco, USA",att:"70,000+",what:"World's largest data and AI conference. 800+ sessions on lakehouse architecture, Delta Lake, Apache Spark, MLflow, LLMs, AI agents, governance, and real-time analytics. 30,000 in-person, 40,000+ virtual from 150+ countries.",why:"The definitive event for data engineering and AI in production. Lakehouse + AI architecture is the foundation for enterprise analytics powering fintech automation, fraud detection, and blockchain data pipelines.",link:"https://www.databricks.com/dataaisummit",c:"#ff3621",badges:["b-ai","b-cloud"]},
+{region:"North America",year:"2026",name:"Science of Blockchain Conference 2026",types:["Blockchain","Developer"],dates:"Jul 27–29, 2026",loc:"Stanford University, California, USA",att:"500+",what:"Academic conference bridging blockchain researchers and industry. Peer-reviewed papers on cryptography, consensus mechanisms, smart contract security, ZK proofs, and distributed systems. Free to attend.",why:"The intellectual engine behind blockchain innovation. Where formal proofs and novel protocols originate before reaching industry — directly relevant to S-DVP thesis-level academic work.",link:"https://www.sbc-conference.com/2026/",c:"#a855f7",badges:["b-blockchain","b-dev"]},
+{region:"North America",year:"2026",name:"Blockchain Futurist Toronto 2026",types:["Blockchain"],dates:"Jul 21–22, 2026",loc:"Toronto, Canada",att:"5,000+",what:"Canada's largest blockchain and Web3 event. Covers DeFi, NFTs, AI+blockchain, GameFi, and Canadian digital asset regulation. Includes a female-focused Futurist X track.",why:"Canada's institutional crypto hub. Toronto is growing fast as a regulated digital asset market — key for North American Web3 ecosystem and Canadian VC pipeline.",link:"https://www.futuristconference.com",c:"#00d4ff",badges:["b-blockchain"]},
+{region:"North America",year:"2026",name:"Black Hat USA 2026",types:["Security"],dates:"Aug (TBC), 2026",loc:"Las Vegas, Nevada, USA",att:"20,000+",what:"The world's leading cybersecurity conference. Technical research briefings, hands-on training, and the new AI Summit track covering AI security, adversarial ML, smart contract auditing, and blockchain security vulnerabilities.",why:"Smart contract security and blockchain protocol vulnerabilities are increasingly featured. The AI Summit track at Black Hat is directly relevant to securing AI-powered fintech and DLT systems.",link:"https://www.blackhat.com/us-26/",c:"#ff4d6d",badges:["b-security"]},
+{region:"North America",year:"2026",name:"Salesforce Dreamforce 2026",types:["Enterprise","AI"],dates:"Sep 15–17, 2026",loc:"Moscone Center, San Francisco, USA",att:"45,000+",what:"Salesforce's flagship global conference. Covers Agentforce AI platform, CRM innovation, Data Cloud, agentic automation, and enterprise digital transformation. Major product launches. Dreamfest concert.",why:"The agentic AI revolution in enterprise CRM. Agentforce and AI-powered workflows are transforming how professional services firms like MMJS automate client management, tax workflows, and advisory services.",link:"https://www.salesforce.com/dreamforce",c:"#00a1e0",badges:["b-enterprise","b-ai"]},
+{region:"North America",year:"2026",name:"TechCrunch Disrupt 2026",types:["Developer","Enterprise"],dates:"Oct 13–15, 2026",loc:"Moscone West, San Francisco, USA",att:"10,000+",what:"TechCrunch's flagship startup and tech event. 250+ sessions across 6 stages covering AI, blockchain, fintech, and enterprise tech. Startup Battlefield competition for early-stage companies.",why:"The premier startup launch and investment event in North America. Where breakout fintech and blockchain startups go from stealth to funded. Strong AI+enterprise track with Databricks, OpenAI, and major VC presence.",link:"https://techcrunch.com/events/tc-disrupt-2026/",c:"#00d4ff",badges:["b-dev","b-enterprise"]},
+{region:"North America",year:"2026",name:"Money20/20 USA 2026",types:["Fintech"],dates:"Oct 18–21, 2026",loc:"Las Vegas, Nevada, USA",att:"11,000+",what:"Largest dedicated fintech event in North America. Covers digital payments, AI in banking, open banking, embedded finance, digital assets, and cybersecurity. C-suite from banks, fintechs, and regulators.",why:"The premier payments and fintech dealmaking floor in the Western Hemisphere. Where major bank-fintech partnerships close and payment rail innovations are announced. Directly relevant to MMJS fintech automation work.",link:"https://us.money2020.com",c:"#7b61ff",badges:["b-fintech"]},
+{region:"North America",year:"2026",name:"Microsoft Ignite 2026",types:["Cloud","Enterprise","AI"],dates:"Nov 17–20, 2026",loc:"Moscone Center, San Francisco, USA",att:"25,000+",what:"Microsoft's premier enterprise tech conference. Covers Azure, Microsoft 365, Copilot, security, cloud infrastructure, and AI. Deep-dive sessions, hands-on labs, and major Azure service announcements.",why:"Azure roadmap announcements drive enterprise cloud architecture decisions. Copilot and AI Foundry integrations shown here will shape how fintech and blockchain companies embed AI into their products.",link:"https://ignite.microsoft.com",c:"#00a4ef",badges:["b-cloud","b-enterprise","b-ai"]},
+{region:"North America",year:"2026",name:"AWS re:Invent 2026",types:["Cloud","AI","Developer"],dates:"Nov 30–Dec 4, 2026",loc:"Las Vegas (multi-venue: Caesars, Venetian, MGM), USA",att:"50,000+",what:"The world's largest cloud computing conference. 5 days, 2,200+ sessions including keynotes, workshops, Chalk Talks, hands-on labs, and certification exams. Major AWS AI and infrastructure announcements. Note: re:Inforce security track merges into re:Invent 2026.",why:"The single most important event if you're building on AWS. Architecture decisions for the next year are made here. Directly relevant given your AWS cloud stack — new Bedrock, SageMaker, and Trainium announcements will shape AI+blockchain workloads.",link:"https://aws.amazon.com/events/reinvent/",c:"#ff9900",badges:["b-cloud","b-ai","b-dev"]},
+
+// ── EUROPE 2026 ────────────────────────────────────────────────────────────
+{region:"Europe",year:"2026",name:"MWC Barcelona 2026",types:["Mobile","Enterprise"],dates:"Mar 2–5, 2026",loc:"Fira Gran Via, Barcelona, Spain",att:"100,000+",what:"The world's largest mobile and connectivity event. Device launches, 5G/6G roadmaps, AI at the edge, IoT, and next-gen telecom infrastructure. 2,400+ exhibitors from 200+ countries.",why:"Where the global connectivity stack is defined. 5G/6G infrastructure underpins real-time IoT data feeding blockchain systems (like vehicle telematics in S-DVP). Critical for mobile-first fintech architecture decisions.",link:"https://www.mwcbarcelona.com",c:"#0099cc",badges:["b-mobile","b-enterprise"]},
+{region:"Europe",year:"2026",name:"Digital Assets Forum (DAF3) 2026",types:["Fintech","Blockchain"],dates:"Feb 5–6, 2026",loc:"London, UK",att:"1,000+",what:"Institutional digital asset forum on tokenized securities, MiCA compliance, custody solutions, and TradFi+DeFi convergence. UK and EU regulators present.",why:"MiCA post-implementation sessions make this essential for anyone building tokenization in Europe. Key for understanding FCA and EU regulatory trajectories.",link:"https://www.digitalassetsforum.com",c:"#7b61ff",badges:["b-fintech","b-blockchain"]},
+{region:"Europe",year:"2026",name:"RSA Conference 2026",types:["Security"],dates:"Mar 23–26, 2026",loc:"San Francisco, USA (Global brand, Euro track)",att:"40,000+",what:"The world's premier cybersecurity conference. 400+ exhibitors, keynotes on zero trust, AI in security, ransomware, privacy governance, and the Innovation Sandbox for top 10 new cybersecurity startups.",why:"Smart contract auditing, blockchain security, and AI-powered threat detection are increasingly core topics. Critical for any team building production DLT systems that need enterprise-grade security posture.",link:"https://www.rsaconference.com",c:"#ff4d6d",badges:["b-security"]},
+{region:"Europe",year:"2026",name:"Paris Blockchain Week 2026",types:["Blockchain"],dates:"Apr 15–16, 2026",loc:"Paris, France",att:"8,000+",what:"France's premier blockchain conference. Web3, DeFi, tokenization, RWAs, and MiCA regulatory compliance. Supported by French institutions and EU policymakers.",why:"MiCA is Europe's sweeping digital asset framework — Paris is where EU policy debates are sharpest. Critical for any project planning European expansion or RWA tokenization.",link:"https://www.parisblockchainweek.com",c:"#00d4ff",badges:["b-blockchain"]},
+{region:"Europe",year:"2026",name:"Money20/20 Europe 2026",types:["Fintech"],dates:"Jun 2–4, 2026",loc:"RAI Amsterdam, Netherlands",att:"7,400+",what:"Europe's biggest fintech event. 3 days on payments, PSD3 open banking, AI in finance, embedded finance, and digital assets. 100+ countries represented.",why:"The most influential fintech ecosystem gathering in Europe. 85% of the world's top fintech CEOs have used this platform. Essential for payments infrastructure and cross-border finance strategy.",link:"https://europe.money2020.com",c:"#7b61ff",badges:["b-fintech"]},
+{region:"Europe",year:"2026",name:"Istanbul Blockchain Week 2026",types:["Blockchain"],dates:"Jun 2–3, 2026",loc:"Istanbul, Turkey",att:"5,000+",what:"Major Web3 and blockchain conference bridging Europe and Asia. DeFi, tokenization, AI+blockchain, digital payments, and Turkey's evolving crypto regulation.",why:"Istanbul bridges East and West — high attendance from European and Middle Eastern crypto communities. Türkiye has one of the highest crypto adoption rates globally.",link:"https://www.istanbulblockchainweek.com",c:"#ff8c42",badges:["b-blockchain"]},
+{region:"Europe",year:"2026",name:"Crypto Valley Conference 2026",types:["Blockchain"],dates:"Jun (TBC), 2026",loc:"Zug, Switzerland",att:"1,500+",what:"Switzerland's premier blockchain event hosted in the global epicentre of crypto foundations (Ethereum, Cardano, Polkadot). Academic research, enterprise blockchain, DAO governance, and Swiss regulation.",why:"Zug's Crypto Valley hosts 1,000+ blockchain companies and the most advanced DAO legal framework globally. Direct access to Ethereum Foundation and Cardano Foundation leadership.",link:"https://cryptovalleyconference.com",c:"#ff0066",badges:["b-blockchain"]},
+{region:"Europe",year:"2026",name:"European Blockchain Convention 2026",types:["Blockchain","Fintech"],dates:"Sep (TBC), 2026",loc:"Barcelona, Spain",att:"4,000+",what:"One of Europe's top blockchain conferences focusing on enterprise adoption, RWA tokenization, DeFi infrastructure, and institutional crypto. Strong policy and startup tracks.",why:"The leading European anchor for Web3 dealflow. Programming now centres on stablecoin rails and real-world asset tokenization — directly relevant to S-DVP-style applications.",link:"https://eblockchainconvention.com",c:"#00d4ff",badges:["b-blockchain","b-fintech"]},
+{region:"Europe",year:"2026",name:"CONF3RENCE 2026",types:["Blockchain"],dates:"Sep 9–10, 2026",loc:"Dortmund, Germany",att:"3,000+",what:"Germany's largest Web3 and blockchain conference. DeFi, DAOs, NFTs, metaverse, and enterprise blockchain adoption with strong developer community presence.",why:"Germany is Europe's largest economy and a key enterprise blockchain market. Reflects German institutional appetite for blockchain in supply chain, automotive, and finance.",link:"https://conf3rence.com",c:"#ffcc00",badges:["b-blockchain"]},
+{region:"Europe",year:"2026",name:"Blockchain Real Estate Summit 2026",types:["PropTech","Blockchain"],dates:"2026 (TBC)",loc:"Europe (TBC)",att:"500+",what:"The world's only blockchain event designed by real estate professionals for real estate innovators. Property tokenization, NFT title deeds, AI+PropTech, RWA infrastructure, and digital property market regulation.",why:"The most targeted event for blockchain-in-real-estate. Directly covers tokenized real estate, smart contracts for property, and DigiShares/REX ecosystem — the cutting edge of PropTech×blockchain.",link:"https://blockchainrealestatesummit.com",c:"#00ffb3",badges:["b-proptech","b-blockchain"]},
+{region:"Europe",year:"2026",name:"Web Summit 2026 (Fintech & AI Track)",types:["Fintech","AI","Enterprise"],dates:"Nov 9–12, 2026",loc:"Lisbon, Portugal",att:"70,000+",what:"One of the world's largest tech conferences with major fintech, blockchain, and AI tracks. 160+ countries. Covers every dimension of financial technology and enterprise AI.",why:"Sheer scale — 70,000 attendees. The fintech/blockchain track alone exceeds most dedicated crypto conferences. Unmatched for broad ecosystem visibility and European press coverage.",link:"https://websummit.com",c:"#7b61ff",badges:["b-fintech","b-ai","b-enterprise"]},
+{region:"Europe",year:"2026",name:"FinTech Connect 2026",types:["Fintech"],dates:"Dec (TBC), 2026",loc:"London, UK",att:"5,000+",what:"A decade-long UK fintech summit connecting banks, neobanks, infrastructure vendors, and payment innovators. Banking tech, AI in finance, open banking, and embedded finance.",why:"London remains Europe's fintech capital. Key touchpoint for UK-EU financial services alignment and fintech B2B partnership pipeline.",link:"https://www.fintechconnect.com",c:"#7b61ff",badges:["b-fintech"]},
+
+// ── MIDDLE EAST 2026 ──────────────────────────────────────────────────────
+{region:"Middle East",year:"2026",name:"TOKEN2049 Dubai 2026",types:["Blockchain"],dates:"Apr 29–30, 2026",loc:"Dubai, UAE",att:"10,000+",what:"The Middle East leg of the world's largest crypto event. UAE's VARA-regulated environment draws founders, institutional investors, and builders. DeFi, crypto, and Web3 covered.",why:"Directly relevant to your UAE base. VARA makes Dubai the world's most institutionally friendly crypto jurisdiction. Where Gulf capital meets global Web3 teams.",link:"https://www.token2049.com/dubai",c:"#00d4ff",badges:["b-blockchain"]},
+{region:"Middle East",year:"2026",name:"HODL Summit Dubai 2026",types:["Blockchain"],dates:"Apr 27–28, 2026",loc:"Dubai Marina, UAE",att:"2,000+",what:"Focused blockchain summit covering Bitcoin and DeFi adoption in the Gulf. Boutique format for high-quality networking between GCC investors and global builders. Runs before TOKEN2049 Dubai.",why:"High signal-to-noise. The perfect precursor event to TOKEN2049 Dubai for building key relationships the day before the larger gathering.",link:"https://hodlsummit.com",c:"#00ffb3",badges:["b-blockchain"]},
+{region:"Middle East",year:"2026",name:"AI Everything Dubai 2026",types:["AI","Enterprise"],dates:"May 11–13, 2026",loc:"Dubai World Trade Centre, UAE",att:"25,000+",what:"Three-day event: AI Everything Summit (May 11 — policymakers, CAIOs, tech executives) + AI Everything Expo (May 12–13 — 850+ enterprise and startup AI exhibitors). Covers data centres, cloud, cybersecurity, healthcare, smart mobility, and government digital services.",why:"Your home-turf AI event. Covers smart mobility and government digital services — the exact sectors where S-DVP's vehicle passport system operates. Direct access to UAE public sector AI decision-makers.",link:"https://www.aieverything.com",c:"#ffd166",badges:["b-ai","b-enterprise"]},
+{region:"Middle East",year:"2026",name:"Dubai FinTech Summit 2026",types:["Fintech","Blockchain"],dates:"May 11–12, 2026",loc:"Madinat Jumeirah, Dubai, UAE",att:"8,000+",what:"UAE government-backed flagship fintech event co-organised by Dubai Future Foundation. Digital banking, blockchain, AI in finance, Islamic fintech, and payments. Links to DIFC and Central Bank of UAE.",why:"Government-backed with direct links to DIFC and ADGM regulatory frameworks. Critical for any UAE-based fintech or blockchain project seeking licensing or institutional partnerships.",link:"https://www.dubaifintechsummit.com",c:"#7b61ff",badges:["b-fintech","b-blockchain"]},
+{region:"Middle East",year:"2026",name:"Global Blockchain Show Riyadh 2026",types:["Blockchain"],dates:"Jun 29–30, 2026",loc:"Riyadh, Saudi Arabia",att:"5,000+",what:"Leading enterprise blockchain conference for MENA. Web3, digital asset tokenisation, AI cities, gaming, and institutional blockchain. 100+ exhibitors. Part of Saudi Arabia's Vision 2030 digital push.",why:"Saudi Arabia's Vision 2030 is accelerating blockchain adoption in government and finance. Riyadh is rapidly becoming the MENA hub for digital economies.",link:"https://www.globalblockchainshow.com",c:"#00d4ff",badges:["b-blockchain"]},
+{region:"Middle East",year:"2026",name:"LEAP 2026 (Rescheduled)",types:["AI","Enterprise","Mobile"],dates:"Aug 31–Sep 3, 2026",loc:"RECC Malham, Riyadh, Saudi Arabia",att:"200,000+",what:"The world's 2nd largest tech conference (rescheduled from April due to regional events). Covers Physical AI, multi-agent systems, generative AI, fintech, smart cities, space tech, gaming, and digital commerce. 600+ startups, 1,000+ speakers, 1,900+ investors.",why:"One of the biggest tech gatherings globally. Saudi MCIT-backed and aligned to Vision 2030. The scale and government backing makes this the essential Middle East tech and AI event for enterprise partnerships.",link:"https://onegiantleap.com",c:"#ffd166",badges:["b-ai","b-enterprise","b-mobile"]},
+{region:"Middle East",year:"2026",name:"Money20/20 Middle East 2026",types:["Fintech"],dates:"Sep 14–16, 2026",loc:"RECC Malham, Riyadh, Saudi Arabia",att:"38,500+",what:"The fastest-growing fintech event in the world by attendance. Banking transformation, digital payments, digital assets, and open finance across GCC and MENA. Saudi SAMA-backed.",why:"The Middle East's single largest fintech event. With 38,500+ attendees and Saudi financial institutions actively digitalising, this is critical for fintech firms targeting GCC markets.",link:"https://me.money2020.com",c:"#7b61ff",badges:["b-fintech"]},
+{region:"Middle East",year:"2026",name:"Abu Dhabi Finance Week 2026",types:["Fintech","Blockchain"],dates:"Dec 7–10, 2026",loc:"Abu Dhabi, UAE",att:"20,000+",what:"ADGM's flagship annual event for global financial leaders, sovereign wealth funds, central banks, and fintech innovators. Digital assets, sustainable finance, and capital markets.",why:"Direct access to sovereign wealth fund decision-makers — the most significant capital allocators for blockchain and fintech in the Gulf. ADGM is one of the world's premier financial jurisdictions.",link:"https://adfweek.ae",c:"#00ffb3",badges:["b-fintech","b-blockchain"]},
+{region:"Middle East",year:"2026",name:"GITEX GLOBAL 2026 (Blockchain & Fintech Track)",types:["Enterprise","Blockchain","AI"],dates:"Dec 7–11, 2026",loc:"Dubai Exhibition Centre, Expo City, UAE",att:"100,000+",what:"World's largest tech show with massive blockchain (Future Blockchain Summit) and fintech tracks. AI, blockchain, digital government, smart cities, quantum, and startup ecosystems across 180+ countries.",why:"100,000+ from 180+ countries — unmatched scale. The Future Blockchain Summit within GITEX is specifically focused on enterprise DLT and government adoption — perfectly aligned with S-DVP's regulatory focus.",link:"https://www.gitex.com",c:"#ff8c42",badges:["b-enterprise","b-blockchain","b-ai"]},
+{region:"Middle East",year:"2026",name:"PropTech Chain Summit 2026",types:["PropTech","Blockchain"],dates:"2026 (TBC)",loc:"Dubai / MENA",att:"1,000+",what:"Dedicated event where real estate meets blockchain. Smart contracts for property transactions, real estate tokenization, AI-driven property analytics, and digital property markets in MENA.",why:"MENA's real estate market is one of the world's most active. Dubai is piloting blockchain-based title registrations. Directly relevant to tokenized real estate and PropTech×blockchain.",link:"https://events.coinpedia.org/proptech-chain-summit-2026-8544/",c:"#00ffb3",badges:["b-proptech","b-blockchain"]},
+
+// ── ASIA 2026 ─────────────────────────────────────────────────────────────
+{region:"Asia",year:"2026",name:"Consensus Hong Kong 2026",types:["Blockchain","Fintech"],dates:"Feb 10–12, 2026",loc:"HKCEC, Hong Kong",att:"10,000+",what:"APAC edition of CoinDesk's flagship Consensus. Blockchain infrastructure, DeFi, Web3 dApps, and institutional investing. SFC-licensed exchange announcements and APAC-specific regulatory updates.",why:"Hong Kong is aggressively positioning as Asia's regulated crypto hub. Bridges East-West institutional flows and is where APAC-specific regulatory announcements land.",link:"https://consensus.coindesk.com",c:"#00d4ff",badges:["b-blockchain","b-fintech"]},
+{region:"Asia",year:"2026",name:"SuperAI Singapore 2026",types:["AI","Enterprise"],dates:"Jun 10–11, 2026",loc:"Marina Bay Sands, Singapore",att:"10,000+",what:"Asia's largest AI conference — anchor event of Singapore AI Week (Jun 8–14). Covers robotics, embodied AI, frontier models, AI infrastructure, biotech, finance, and AI's global impact. 1,500 AI companies, 150+ speakers. $200K startup prize. Speakers: Balaji Srinivasan, Benedict Evans. Partners: OpenAI, Google, AWS, Snowflake.",why:"The neutral-ground for East-West AI convergence. Singapore AI Week wraps a city-wide week of hackathons and side events around it. Directly relevant to AI+blockchain and LLM-powered fintech applications.",link:"https://www.superai.com",c:"#ffd166",badges:["b-ai","b-enterprise"]},
+{region:"Asia",year:"2026",name:"WebX Asia 2026",types:["Blockchain","Developer"],dates:"Jul 13–14, 2026",loc:"Prince Park Tower, Tokyo, Japan",att:"15,000+",what:"Japan's premier Web3 conference. Bitcoin, DeFi, AI+blockchain, institutional investing, and Japan's FSA regulatory framework. Strong corporate (Sony, SBI) and government participation.",why:"Japan has the most progressive crypto regulations globally and major corporate blockchain adoption. Gateway to Japanese enterprise partnerships and Japan's $50B+ crypto market.",link:"https://webx-asia.com",c:"#ff0066",badges:["b-blockchain","b-dev"]},
+{region:"Asia",year:"2026",name:"Korea Blockchain Week 2026",types:["Blockchain"],dates:"Aug (TBC), 2026",loc:"Seoul, South Korea",att:"8,000+",what:"FACTBLOCK-organised. The IMPACT conference covers DeFi, blockchain gaming, digital assets, and Korean regulation. Past speakers: Arthur Hayes, Lily Liu. Strong GameFi ecosystem.",why:"South Korea leads globally in blockchain gaming and has one of the world's highest crypto adoption rates. Critical for DeFi innovation, GameFi, and the Korean VC ecosystem.",link:"https://koreablockchainweek.com",c:"#00d4ff",badges:["b-blockchain"]},
+{region:"Asia",year:"2026",name:"Coinfest Asia 2026",types:["Blockchain","Developer"],dates:"Aug (TBC), 2026",loc:"Bali, Indonesia",att:"20,000+",what:"Massive Southeast Asia Web3 festival. DeFi, NFTs, gaming, and exchange infrastructure. Multi-track mixing keynotes, panels, and interactive sessions. 400+ speakers, 6,000+ companies, 90+ countries.",why:"Southeast Asia is one of the fastest-growing crypto adoption regions. Indonesia, Vietnam, Thailand, Philippines collectively represent hundreds of millions of Web3 users.",link:"https://coinfest.asia",c:"#ff8c42",badges:["b-blockchain","b-dev"]},
+{region:"Asia",year:"2026",name:"Global Fintech Fest 2026",types:["Fintech"],dates:"Sep (TBC), 2026",loc:"Mumbai, India",att:"80,000+",what:"The largest fintech event in the world by attendance. Co-organised by NPCI, IBA, and FICCI. Covers UPI, CBDC, open finance, financial inclusion, AI in banking, and India's fintech stack being adopted globally.",why:"India's UPI-based digital finance infrastructure is being exported globally, including to the UAE. 80,000+ attendees — where policy decisions shaping global inclusive finance are made.",link:"https://globalfintechfest.com",c:"#ff8c42",badges:["b-fintech"]},
+{region:"Asia",year:"2026",name:"TOKEN2049 Singapore 2026",types:["Blockchain","Developer"],dates:"Oct 7–8, 2026",loc:"Marina Bay Sands, Singapore",att:"20,000+",what:"The world's largest crypto conference. 300+ speakers, 7,000+ companies. NEXUS startup competition, Origins Hackathon ($100K prize), AFTER 2049 SkyPark party. All 5 floors of Marina Bay Sands.",why:"The single most important event in the global Web3 calendar. Where the crypto industry sets its agenda for the year. The unmissable networking and dealmaking event for blockchain builders.",link:"https://www.token2049.com/singapore",c:"#00d4ff",badges:["b-blockchain","b-dev"]},
+{region:"Asia",year:"2026",name:"Cardano Summit Singapore 2026",types:["Blockchain"],dates:"2026 (TBC)",loc:"Singapore",att:"2,000+",what:"Hosted by Cardano Foundation. 75+ expert speakers on governance sessions, blockchain adoption, and enterprise-grade blockchain for real-world problem-solving.",why:"Cardano's formal verification approach to smart contracts is relevant to mission-critical systems like vehicle passports. Where enterprise blockchain governance discussions happen.",link:"https://summit.cardano.org",c:"#0033ad",badges:["b-blockchain"]},
+
+// ── AUSTRALIA & NZ 2026 ───────────────────────────────────────────────────
+{region:"Australia & NZ",year:"2026",name:"FintechNZ Hui Taumata 2026",types:["Fintech"],dates:"Mar 11–12, 2026",loc:"Wellington, New Zealand",att:"600+",what:"NZ's national fintech summit. Theme: 'Forging Ahead.' Covers open finance, regulation, crypto, AI, and scaling. Unique half-day government ministerial roundtable with MBIE and Treasury.",why:"Direct government access in NZ. The open banking and open data economy push creates opportunities for fintech expansion. Rare ministerial engagement format.",link:"https://fintech.org.nz",c:"#00ffb3",badges:["b-fintech"]},
+{region:"Australia & NZ",year:"2026",name:"Australian Blockchain Week 2026",types:["Blockchain"],dates:"Mid 2026 (TBC)",loc:"Melbourne / Sydney, Australia",att:"2,000+",what:"Australia's premier blockchain conference. Web3, DeFi, NFTs, ASIC digital asset regulatory framework, and enterprise blockchain in mining, finance, and supply chain.",why:"Australia is developing its crypto regulatory framework rapidly, with ASIC's structured approach. AUD 45B fintech ecosystem — key English-speaking market for blockchain expansion.",link:"https://australianblockchainweek.com.au",c:"#00d4ff",badges:["b-blockchain"]},
+{region:"Australia & NZ",year:"2026",name:"Intersekt Fintech Festival 2026",types:["Fintech"],dates:"Oct (TBC), 2026",loc:"Melbourne, Australia",att:"3,000+",what:"Australia's flagship fintech festival by Fintech Australia. Payments innovation, CDR open banking framework, embedded finance, blockchain, and future of financial services.",why:"Gateway to Australia's 800+ fintech companies. Australia's Consumer Data Right is one of the world's most advanced open banking frameworks — learnings applicable globally.",link:"https://intersekt.com.au",c:"#7b61ff",badges:["b-fintech"]},
+
+// ── 2027 EVENTS ───────────────────────────────────────────────────────────
+{region:"North America",year:"2027",name:"CES 2027",types:["Mobile","Enterprise","AI"],dates:"Jan 2027",loc:"Las Vegas Convention Center, USA",att:"140,000+",what:"The world's most influential consumer tech showcase kicks off 2027. AI devices, smart automotive, robotics, wearables, IoT, and consumer electronics. 3,500+ exhibitors.",why:"Sets the product and technology agenda for the entire year. Plan for it in advance — hotels and passes sell out months early.",link:"https://www.ces.tech",c:"#00d4ff",badges:["b-mobile","b-enterprise","b-ai"]},
+{region:"North America",year:"2027",name:"ETHDenver 2027",types:["Blockchain","Developer"],dates:"Feb/Mar 2027",loc:"Denver, Colorado, USA",att:"15,000+",what:"Annual Ethereum hackathon and developer conference. Largest community-driven Web3 gathering in the world.",why:"The annual reset for the Ethereum ecosystem. If you're building on EVM-compatible chains, this is the recurring must-attend for developer community and protocol updates.",link:"https://www.ethdenver.com",c:"#7b61ff",badges:["b-blockchain","b-dev"]},
+{region:"North America",year:"2027",name:"NVIDIA GTC 2027",types:["AI","Developer"],dates:"Mar 2027",loc:"San Jose, California, USA",att:"20,000+",what:"NVIDIA's annual AI and GPU computing conference. Jensen Huang keynote will reveal next-generation AI infrastructure, agentic AI platforms, and physical AI systems.",why:"NVIDIA's annual product direction sets the AI compute stack for the year. Free virtual pass available — no reason to miss the keynote.",link:"https://www.nvidia.com/gtc",c:"#76b900",badges:["b-ai","b-dev"]},
+{region:"North America",year:"2027",name:"Consensus 2027",types:["Blockchain","Fintech"],dates:"May 2027",loc:"USA (TBC)",att:"20,000+",what:"CoinDesk's annual flagship crypto and blockchain conference returns for 2027, building on Miami's momentum.",why:"The annual check-in on the state of digital assets, DeFi, and institutional crypto adoption in the Americas.",link:"https://consensus.coindesk.com",c:"#00d4ff",badges:["b-blockchain","b-fintech"]},
+{region:"North America",year:"2027",name:"AWS re:Invent 2027",types:["Cloud","AI","Developer"],dates:"Nov/Dec 2027",loc:"Las Vegas, Nevada, USA",att:"50,000+",what:"Amazon Web Services' annual flagship cloud and AI conference returns to Las Vegas for 2027.",why:"Annual cloud architecture and AI roadmap event. Book early — hotels sell out across the Strip.",link:"https://aws.amazon.com/events/reinvent/",c:"#ff9900",badges:["b-cloud","b-ai","b-dev"]},
+{region:"Europe",year:"2027",name:"MWC Barcelona 2027",types:["Mobile","Enterprise"],dates:"Mar 1–4, 2027",loc:"Fira Gran Via, Barcelona, Spain",att:"100,000+",what:"The world's largest mobile and connectivity event returns to Barcelona for 2027. 5G/6G maturation, AI at the edge, IoT, and next-gen telecom.",why:"Already confirmed on the official MWC website. Mobile connectivity underpins real-time IoT and blockchain data pipelines. Book travel early.",link:"https://www.mwcbarcelona.com",c:"#0099cc",badges:["b-mobile","b-enterprise"]},
+{region:"Europe",year:"2027",name:"Money20/20 Europe 2027",types:["Fintech"],dates:"Jun 2027",loc:"Amsterdam, Netherlands",att:"7,000+",what:"Europe's flagship fintech conference returns to Amsterdam. Payments, open banking, digital assets, and embedded finance.",why:"The annual European fintech dealmaking floor. Plan and budget in advance — ticket prices rise significantly closer to the event.",link:"https://europe.money2020.com",c:"#7b61ff",badges:["b-fintech"]},
+{region:"Middle East",year:"2027",name:"LEAP 2027",types:["AI","Enterprise","Mobile"],dates:"Q1 2027",loc:"Riyadh, Saudi Arabia",att:"200,000+",what:"Saudi Arabia's flagship global tech conference returns. AI, fintech, smart cities, gaming, and digital commerce.",why:"Now an annual fixture on the global tech calendar. Saudi MCIT-backed, Vision 2030 aligned. Start registration planning now.",link:"https://onegiantleap.com",c:"#ffd166",badges:["b-ai","b-enterprise","b-mobile"]},
+{region:"Middle East",year:"2027",name:"GITEX GLOBAL 2027",types:["Enterprise","Blockchain","AI"],dates:"Dec 2027",loc:"Dubai, UAE",att:"100,000+",what:"The world's largest tech show returns to Dubai. Blockchain, AI, digital government, and startup ecosystems.",why:"Annual anchor event for the MENA tech ecosystem. The Future Blockchain Summit track is a recurring must for enterprise DLT.",link:"https://www.gitex.com",c:"#ff8c42",badges:["b-enterprise","b-blockchain","b-ai"]},
+{region:"Asia",year:"2027",name:"TOKEN2049 Singapore 2027",types:["Blockchain","Developer"],dates:"Oct 2027",loc:"Marina Bay Sands, Singapore",att:"20,000+",what:"The world's largest crypto event returns to Singapore for its 6th edition.",why:"The annual global Web3 calendar anchor. If you attend one blockchain event a year, this is it.",link:"https://www.token2049.com/singapore",c:"#00d4ff",badges:["b-blockchain","b-dev"]},
+{region:"Asia",year:"2027",name:"SuperAI Singapore 2027",types:["AI","Enterprise"],dates:"Jun 2027",loc:"Marina Bay Sands, Singapore",att:"12,000+",what:"Asia's largest AI conference returns for its 4th edition at Marina Bay Sands.",why:"The annual neutral-ground for East-West AI convergence. Singapore AI Week format expanding year on year.",link:"https://www.superai.com",c:"#ffd166",badges:["b-ai","b-enterprise"]},
+];
+
+let rF='all', tF='all', yF='all', sF='';
+const regionOrder=['North America','Europe','Middle East','Asia','Australia & NZ'];
+const regionFlags={'North America':'🌎','Europe':'🌍','Middle East':'🕌','Asia':'🌏','Australia & NZ':'🦘'};
+
+function fr(v,b){rF=v;document.querySelectorAll('.chip').forEach(c=>{if(['all','North America','Europe','Middle East','Asia','Australia & NZ'].includes(c.textContent.replace(/[^\w\s&]/g,'').trim())||c.textContent.trim()===v){c.classList.remove('active-r');}});b.classList.add('active-r');render();}
+function ft(v,b){tF=v;document.querySelectorAll('.chip').forEach(c=>{const txt=c.textContent.replace(/[^\w\s\/]/g,'').trim();if(['All Types','Blockchain','Fintech','PropTech','AI','Cloud','Developer','Mobile','Security','Enterprise','All'].includes(txt))c.classList.remove('active-t');});b.classList.add('active-t');render();}
+function fy(v,b){yF=v;document.querySelectorAll('.chip').forEach(c=>{if(['Both','2026','2027'].includes(c.textContent.trim()))c.classList.remove('active-y');});b.classList.add('active-y');render();}
+function fs(v){sF=v.toLowerCase();render();}
+
+function visible(){
+  return E.filter(e=>{
+    const rm=rF==='all'||e.region===rF;
+    const tm=tF==='all'||e.types.includes(tF);
+    const ym=yF==='all'||e.year===yF;
+    const sm=!sF||e.name.toLowerCase().includes(sF)||e.loc.toLowerCase().includes(sF)||e.what.toLowerCase().includes(sF)||e.why.toLowerCase().includes(sF)||e.year.includes(sF);
+    return rm&&tm&&ym&&sm;
+  });
+}
+
+function badgeHTML(badges){
+  return badges.map(b=>{
+    const labels={
+      'b-blockchain':'Blockchain','b-fintech':'Fintech','b-proptech':'PropTech',
+      'b-ai':'AI','b-cloud':'Cloud','b-dev':'Dev','b-security':'Security',
+      'b-mobile':'Mobile','b-enterprise':'Enterprise'
+    };
+    return `<span class="badge ${b}">${labels[b]||b}</span>`;
+  }).join('');
+}
+
+function render(){
+  const vis=visible();
+  document.getElementById('cnt').textContent=vis.length;
+  const wrap=document.getElementById('main');
+  if(!vis.length){wrap.innerHTML='<div class="no-results">// No events match your filters.<br>Try broadening the search.</div>';return;}
+  const grouped={};
+  vis.forEach(e=>{if(!grouped[e.region])grouped[e.region]=[];grouped[e.region].push(e);});
+  let html='';
+  regionOrder.forEach(r=>{
+    if(!grouped[r])return;
+    const evts=grouped[r];
+    html+=`<div class="region-section"><div class="region-hdr"><span class="r-flag">${regionFlags[r]}</span><span class="r-name">${r}</span><span class="r-count">${evts.length} event${evts.length>1?'s':''}</span></div><div class="grid">`;
+    evts.forEach(e=>{
+      html+=`<div class="card" style="--c:${e.c}">
+        <div class="card-top">
+          <div class="card-name">${e.name}</div>
+          <div class="badges">${e.year==='2027'?'<span class="y27">2027</span>':''}${badgeHTML(e.badges)}</div>
+        </div>
+        <div class="meta">
+          <div class="meta-row"><span>📅</span><span class="meta-date">${e.dates}</span></div>
+          <div class="meta-row"><span>📍</span><span>${e.loc}</span></div>
+        </div>
+        <p class="desc">${e.what}</p>
+        <div class="why"><div class="why-lbl">▶ Why It Matters</div><div class="why-txt">${e.why}</div></div>
+        <div class="foot"><span class="att">👥 ${e.att}</span><a class="lnk" href="${e.link}" target="_blank" rel="noopener">Visit →</a></div>
+      </div>`;
+    });
+    html+=`</div></div>`;
+  });
+  wrap.innerHTML=html;
+}
+render();
+</script>
+</body>
+</html>
